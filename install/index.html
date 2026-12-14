@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>비손실용음악학원 앱 설치</title>
+<link rel="icon" href="../icon.png">
+<style>
+ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#f1f5f9;color:#0f172a}
+ .wrap{max-width:440px;margin:0 auto;padding:28px 20px 40px;text-align:center}
+ img{width:96px;height:96px;border-radius:22px;box-shadow:0 6px 18px rgba(30,58,138,.25)}
+ h1{font-size:22px;margin:14px 0 4px} .sub{color:#475569;font-size:14px;margin:0 0 22px}
+ .btn{display:block;background:#1E3A8A;color:#fff;text-decoration:none;font-size:19px;font-weight:800;padding:18px;border-radius:14px;margin:0 0 18px}
+ .card{background:#fff;border-radius:14px;padding:16px 18px;text-align:left;font-size:15px;line-height:1.65;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+ .card b{color:#1E3A8A} ol{padding-left:20px;margin:6px 0} .note{color:#64748b;font-size:13px;margin-top:10px}
+ .other{margin-top:18px;font-size:14px} .other a{color:#1E3A8A}
+ .hide{display:none}
+</style></head>
+<body><div class="wrap">
+ <img src="../icon.png" alt="">
+ <h1>비손실용음악학원</h1>
+ <p class="sub">선생님용 학원 관리 앱</p>
+
+ <div id="ios">
+  <a class="btn" href="bison.mobileconfig">📲 아이폰에 설치하기</a>
+  <div class="card">
+   <ol>
+    <li>위 버튼을 누르고 <b>허용</b>을 눌러요.</li>
+    <li><b>설정 앱</b>을 열면 맨 위에 <b>"프로파일이 다운로드됨"</b>이 있어요. 눌러요.</li>
+    <li><b>설치</b> → 아이폰 암호 → <b>설치</b> → <b>완료</b></li>
+    <li>홈 화면의 <b>음표 아이콘</b>을 눌러 로그인하면 끝!</li>
+   </ol>
+   <div class="note">※ 꼭 <b>사파리</b>에서 열어 주세요. 카톡에서 열렸다면 오른쪽 아래 나침반 버튼을 눌러 사파리로 열어요.<br>※ "서명되지 않음"이라고 나와도 그대로 설치하시면 돼요.</div>
+  </div>
+ </div>
+
+ <div id="android">
+  <a class="btn" href="bison.apk" download="비손실용음악학원.apk">📲 안드로이드에 설치하기</a>
+  <div class="card">
+   <ol>
+    <li>위 버튼을 눌러 파일을 받아요. 경고가 나오면 <b>다운로드</b>를 눌러요.</li>
+    <li>다 받으면 <b>열기</b>(또는 알림창의 파일)를 눌러요.</li>
+    <li>"출처를 알 수 없는 앱"이 나오면 <b>이 출처 허용</b>을 켜고 돌아와 <b>설치</b>를 눌러요.</li>
+    <li>홈 화면의 <b>음표 아이콘</b>을 눌러 로그인하면 끝!</li>
+   </ol>
+  </div>
+ </div>
+
+ <div class="other" id="other"></div>
+</div>
+<script>
+ var ua = navigator.userAgent || "";
+ var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+ var isAnd = /Android/i.test(ua);
+ var showIOS = isIOS || !isAnd;
+ document.getElementById(showIOS ? "android" : "ios").className = "hide";
+ document.getElementById("other").innerHTML = showIOS
+   ? '안드로이드폰이신가요? <a href="#" onclick="document.getElementById(\'ios\').className=\'hide\';document.getElementById(\'android\').className=\'\';this.parentNode.innerHTML=\'\';return false;">안드로이드 설치 보기</a>'
+   : '아이폰이신가요? <a href="#" onclick="document.getElementById(\'android\').className=\'hide\';document.getElementById(\'ios\').className=\'\';this.parentNode.innerHTML=\'\';return false;">아이폰 설치 보기</a>';
+</script>
+</body></html>

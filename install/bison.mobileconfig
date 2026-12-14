@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>FullScreen</key>
+			<true/>
+			<key>Icon</key>
+			<data>
+			iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAGiUlE
+			QVR4nO3de0yVZRzA8ecAAnKGgCAmh4v3lIlX0EJdFzO3LEfaWjUt
+			Z6OZm83mLNuyZms5rWVrbZVpa5W36aJpWmlRU7HD5DbC2wDtcFLk
+			KiAgonCa2l91fnCA94jP+34/fzLOcx7gO95znuc972tLTN+kAG8C
+			vH4VIA50hTggIg6IiAMi4oCIOCAiDoiIAyLigIg4ICIOiIgDIuKA
+			iDggIg6IiAMi4oCIOCAiDoiIAyLigIg4ICIOiIgDIuKAiDggIg6I
+			iAMi4oCIOCAiDoiIAyLigIg4ICIOiIgDIuKAiDggIg6IiAMi4oCI
+			OCAiDoiIAyLiuBOSHJFKQ0H9PQFzCgy0TRg7NHVifOpER2qKIzba
+			njTzfaUb4jBMuD14Wooj7VYQk8bfMzB0gNIccfRJYlxEaorj9n+I
+			sSNibDZlJsTR1+OFMi/i6F64PfhmDTf/QzgmJw8LDbHKL80qP2dP
+			JZr6eOEj4rDi8cJHlo7DsscLHwVZ9niRNtExxqrHCx9ZIo6YqLCM
+			ecnTUhwzJsVHR4X193S0YYk4ZkxJWLfyof6ehX7YW4GIOCAiDoiI
+			AyLigIg4ICIOiIgDFo/D4/dncF1oUKZjiRVS5Z8NlL/+vuwsdOcW
+			uo/lu6prW1w5a5S5WCMO45RX1DsL3M5Cd06+q+5yqzI14uiGx6NK
+			z9c6i24FkedqaGpTlkEcXnR2es6U1+TeCuKPgorGK9eUJRHHvzo6
+			PKdKq51FFc5Ct7PA3dza3t8z6n/Eoc6U12z87Iiz0N169Xp/z+Xu
+			Qhyq3FWfffxcf8/ibmSNdQ70CnFARBwQEQdExAERcUBEHBARB0TE
+			ARFxQEQcEBEHRMQBEXFARBwQEQdExAERcUBEHBARB0TEAYuffd7l
+			B6k9nh5/znrIYHtiXERSfNSw2PDWq+0NTW2m/GikNeLo8oPUNp8v
+			VGsPG/D0/JSlT00dHh+lLMAacfTZwNABqzNnLs6YbIJb7PiOOLo3
+			LSXuk/VPxA0dpCyGOLrxcPrIbRsXBgRY8RrpvFvpyrhRQz59d4E1
+			yyCOrgQFBnyxISM0xEIvMv6DOETLF09P1PN+sEYhDu8CAmyZz6Qq
+			ayMO79KnJkYOGqiszYTvVpIckQlxEcPjoyLCQxuarjY0td07MqaL
+			7+/s9LJCmjYp3p9z1IN54hiREPXSs2lPzkvu6TqV1wXSyEGhhs1M
+			W2aIY8yI6DdWPDAnfVTvHu51+Twi3Mg4rrRoeYUxveOw2dSKJfet
+			WpYePCDQ2JEbDL2k5OUGLbfl9I7jo7fmZzya7I+Ri09XGjhaSWm1
+			0pDG71ZeWXq/IWV43bI/lu9Sxjl0pFRpSNc4pk6IW505y5ChvL7m
+			qK5t2f/LGUPGv9Z+I/t4udKQrnG8t2auv5/iyz35hozz4dYcTa+B
+			rGUcs6cPHz861t/PUlBy8Zusoj4OUu6q37orT+lJyzgee3DsnXmi
+			Nz84fCD7bK8fXlXb/OLr393o6FR60jIOY5cvuz6HdMW6fV/tLejF
+			sGWu+kXLd5x3X1ba0jIOY1eouj2/+O3Nv65650Bl9RXfx9yy88Sc
+			57a5KxuVzrRc54iNths4mi83SMj6+dTB384uWTjl+YVTkuR9/MYr
+			bTv3FW//vqjiot5ZaBxHdV2LgX3U+7Z8ea29Y+uuvK278mZMTpg9
+			PWnYkPCYwfaQ4KD6xtaqmuYyV13RycqTei52mSqO4tOXHpnVy52U
+			/+vpXzS3yJ1b5FYWoOVrjt+d5+7a0cxEyzj2HCwxap/z8NGyllbu
+			wWOiONqu3di9v7jv41y/0bH+42wjZmROWsahlNq8LafvSwhbdpxw
+			m+JthZ/oGkdza/uSV/dcqmnu9QiHjpZt+vyooZMyG13jUEq5Kxsf
+			X/b16bKaXjx29w9/Zq7N8sOkTEXjOJRSNfUti17e3qOdrYamtsy1
+			Wa9t+Mmf8zIJW2L6JqW/YbHhK1+4ee6PPUw8u/jsudpvs4r2/ljC
+			LUKtFcdtIcFBC+aOSx4dGzM4LDrK7un0VNc1X6hqOl1aU3jq4sWq
+			HmyOwGxxwFh6v+aAXxEHRMQBEXFARBwQEQdExAERcUBEHBARB0TE
+			ARFxQEQcEBEHRMQBEXFARBwQEQdExAERcUBEHBARB0TEARFxQEQc
+			EBEHRMQBEXFARBwQEQdExAERcUBEHBARB0TEARFxQEQcEBEHRMQB
+			EXFARBwQEQdExAERcUBEHBARB0TEARFxQEQcEBEHlOQfrGCkvcq0
+			gCwAAAAASUVORK5CYII=
+			</data>
+			<key>IsRemovable</key>
+			<true/>
+			<key>Label</key>
+			<string>비손실용음악학원</string>
+			<key>PayloadDisplayName</key>
+			<string>비손실용음악학원 아이콘</string>
+			<key>PayloadIdentifier</key>
+			<string>kr.pishon.academy.webclip</string>
+			<key>PayloadType</key>
+			<string>com.apple.webClip.managed</string>
+			<key>PayloadUUID</key>
+			<string>6F1C2B7E-3A41-4C2D-9B8E-1D2F3A4B5C61</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>Precomposed</key>
+			<true/>
+			<key>URL</key>
+			<string>https://seokbeom851106-collab.github.io/bison-app/</string>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>홈 화면에 비손실용음악학원 앱 아이콘을 추가합니다. 다른 설정은 바꾸지 않습니다.</string>
+	<key>PayloadDisplayName</key>
+	<string>비손실용음악학원 앱</string>
+	<key>PayloadIdentifier</key>
+	<string>kr.pishon.academy.profile</string>
+	<key>PayloadOrganization</key>
+	<string>비손실용음악학원</string>
+	<key>PayloadRemovalDisallowed</key>
+	<false/>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>0B9D8C7A-6E5F-4A3B-8C2D-1E0F9A8B7C62</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>
