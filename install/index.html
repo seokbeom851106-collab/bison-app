@@ -21,7 +21,7 @@
  <p class="sub">선생님용 학원 관리 앱</p>
 
  <div id="ios">
-  <a class="btn" href="bison.mobileconfig" download="비손실용음악학원.mobileconfig">📲 아이폰에 설치하기</a>
+  <a class="btn" id="ios-btn" href="https://drive.usercontent.google.com/download?id=1U41tqSO1XvohwIpQO9IGqFQinLNs5B68&amp;export=download&amp;confirm=t">📲 아이폰에 설치하기</a>
   <div class="card">
    <ol>
     <li>위 버튼을 누르고 <b>허용</b>(또는 <b>다운로드</b>)을 눌러요.<br><span style="color:#64748b;font-size:13px">다운로드만 됐다면 <b>파일 앱 → 다운로드</b>에서 받은 파일을 한 번 눌러요.</span></li>
@@ -29,7 +29,7 @@
     <li><b>설치</b> → 아이폰 암호 → <b>설치</b> → <b>완료</b></li>
     <li>홈 화면의 <b>음표 아이콘</b>을 눌러 로그인하면 끝!</li>
    </ol>
-   <div class="note">※ 꼭 <b>사파리</b>에서 열어 주세요. 카톡에서 열렸다면 오른쪽 아래 나침반 버튼을 눌러 사파리로 열어요.<br>※ "서명되지 않음"이라고 나와도 그대로 설치하시면 돼요.</div>
+   <div class="note">※ "서명되지 않음"이라고 나와도 그대로 설치하시면 돼요.</div>
   </div>
  </div>
 
@@ -49,10 +49,22 @@
 </div>
 <script>
  var ua = navigator.userAgent || "";
+ // 카카오톡 안에서 열리면 바로 사파리/크롬으로 다시 열기 (카톡 안에서는 설치가 안 됨)
+ if (/KAKAOTALK/i.test(ua)) {
+   location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(location.href);
+ }
  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
  var isAnd = /Android/i.test(ua);
  var showIOS = isIOS || !isAnd;
  document.getElementById(showIOS ? "android" : "ios").className = "hide";
+ // 사파리로 열렸으면 설치 화면을 바로 띄움 (한 번만)
+ var inApp = /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua);
+ if (isIOS && !inApp) {
+   try { if (!sessionStorage.getItem("bison_auto")) { sessionStorage.setItem("bison_auto", "1"); setTimeout(function(){ location.href = document.getElementById("ios-btn").href; }, 700); } } catch (e) {}
+ }
+ if (isIOS && inApp && !/KAKAOTALK/i.test(ua)) {
+   document.getElementById("other").innerHTML = '<b style="color:#dc2626">오른쪽 아래(또는 위) 메뉴에서 "Safari로 열기"를 눌러 주세요.</b>';
+ }
  document.getElementById("other").innerHTML = showIOS
    ? '안드로이드폰이신가요? <a href="#" onclick="document.getElementById(\'ios\').className=\'hide\';document.getElementById(\'android\').className=\'\';this.parentNode.innerHTML=\'\';return false;">안드로이드 설치 보기</a>'
    : '아이폰이신가요? <a href="#" onclick="document.getElementById(\'android\').className=\'hide\';document.getElementById(\'ios\').className=\'\';this.parentNode.innerHTML=\'\';return false;">아이폰 설치 보기</a>';
