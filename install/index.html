@@ -49,24 +49,30 @@
 </div>
 <script>
  var ua = navigator.userAgent || "";
- // 카카오톡 안에서 열리면 바로 사파리/크롬으로 다시 열기 (카톡 안에서는 설치가 안 됨)
- if (/KAKAOTALK/i.test(ua)) {
-   location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(location.href);
- }
  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
  var isAnd = /Android/i.test(ua);
+ // 앱 안 브라우저(카톡 등) 판별: 글자(UA) + 아이폰 앱 안 화면 흔적
+ var inApp = /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp/i.test(ua) ||
+             (isIOS && !!(window.webkit && window.webkit.messageHandlers)) ||
+             (isIOS && !/Safari\//.test(ua));
  var showIOS = isIOS || !isAnd;
  document.getElementById(showIOS ? "android" : "ios").className = "hide";
- // 사파리로 열렸으면 설치 화면을 바로 띄움 (한 번만)
- var inApp = /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua);
- if (isIOS && !inApp) {
-   try { if (!sessionStorage.getItem("bison_auto")) { sessionStorage.setItem("bison_auto", "1"); setTimeout(function(){ location.href = document.getElementById("ios-btn").href; }, 700); } } catch (e) {}
+
+ function openOutside() {
+   location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(location.href.split("#")[0]);
  }
- if (isIOS && inApp && !/KAKAOTALK/i.test(ua)) {
-   document.getElementById("other").innerHTML = '<b style="color:#dc2626">오른쪽 아래(또는 위) 메뉴에서 "Safari로 열기"를 눌러 주세요.</b>';
+ if (inApp) {
+   // 카톡 안: 설치 파일 대신 '사파리로 열기' 안내만 보여줌 (카톡 안에서 열면 글자만 나옴)
+   var box = document.getElementById(showIOS ? "ios" : "android");
+   box.innerHTML =
+     '<a class="btn" href="#" onclick="openOutside();return false;" style="background:#dc2626">' + (showIOS ? '🧭 사파리로 열기' : '🌐 크롬으로 열기') + '</a>' +
+     '<div class="card"><b>카카오톡 안에서는 설치가 안 돼요.</b><br>위 버튼을 눌러 주세요.<br><br>' +
+     '버튼을 눌러도 안 넘어가면:<br>화면 <b>오른쪽 아래 ⋯(또는 공유) 버튼</b> → <b>"' + (showIOS ? 'Safari로 열기' : '다른 브라우저로 열기') + '"</b>를 눌러 주세요.</div>';
+   setTimeout(openOutside, 300);
+ } else {
+   document.getElementById("other").innerHTML = showIOS
+     ? '안드로이드폰이신가요? <a href="#" onclick="document.getElementById(\'ios\').className=\'hide\';document.getElementById(\'android\').className=\'\';this.parentNode.innerHTML=\'\';return false;">안드로이드 설치 보기</a>'
+     : '아이폰이신가요? <a href="#" onclick="document.getElementById(\'android\').className=\'hide\';document.getElementById(\'ios\').className=\'\';this.parentNode.innerHTML=\'\';return false;">아이폰 설치 보기</a>';
  }
- document.getElementById("other").innerHTML = showIOS
-   ? '안드로이드폰이신가요? <a href="#" onclick="document.getElementById(\'ios\').className=\'hide\';document.getElementById(\'android\').className=\'\';this.parentNode.innerHTML=\'\';return false;">안드로이드 설치 보기</a>'
-   : '아이폰이신가요? <a href="#" onclick="document.getElementById(\'android\').className=\'hide\';document.getElementById(\'ios\').className=\'\';this.parentNode.innerHTML=\'\';return false;">아이폰 설치 보기</a>';
 </script>
 </body></html>
