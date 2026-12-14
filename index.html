@@ -20,5 +20,30 @@
 </head>
 <body>
 <iframe id="app" src="https://script.google.com/macros/s/AKfycbwck0xXQV1hZh6I45HfipL17x3z5mOYEwG_6h3lEqbULdmBhs8qmDBxTFnf90ZNxMt73Q/exec" allow="clipboard-read *; clipboard-write *; microphone *; camera *; autoplay *" title="비손실용음악학원"></iframe>
+
+<div id="a2hs" style="display:none;position:fixed;inset:0;z-index:10;background:rgba(15,23,42,.55);font-family:-apple-system,'Apple SD Gothic Neo',sans-serif">
+  <div style="position:absolute;left:12px;right:12px;bottom:92px;background:#fff;border-radius:20px;padding:20px 20px 16px;box-shadow:0 10px 30px rgba(0,0,0,.3);text-align:center">
+    <img src="icon.png" style="width:64px;height:64px;border-radius:15px" alt="">
+    <div style="font-size:19px;font-weight:800;margin:8px 0 12px;color:#0f172a">홈 화면에 앱 추가하기</div>
+    <div style="text-align:left;font-size:16px;line-height:1.9;color:#1e293b">
+      ① 화면 아래 <b id="a2hs-btn">공유 버튼 <span style="display:inline-block;border:2px solid #2563eb;border-radius:5px;padding:0 5px;color:#2563eb;font-weight:900">↑</span></b> 누르기<br>
+      ② <b>"홈 화면에 추가"</b> 누르기<br>
+      ③ 오른쪽 위 <b>"추가"</b> 누르면 끝!
+    </div>
+    <div style="font-size:13px;color:#64748b;margin-top:8px">공유 버튼이 안 보이면 오른쪽 아래 <b>⋯</b> 를 먼저 눌러요.</div>
+    <button onclick="document.getElementById('a2hs').style.display='none'" style="margin-top:12px;border:0;background:#e2e8f0;border-radius:10px;padding:10px 18px;font-size:15px;font-weight:700">그냥 사용하기</button>
+  </div>
+  <div style="position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:46px;color:#fff;animation:bob 1s infinite">⬇</div>
+</div>
+<style>@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,10px)}}</style>
+<script>
+(function(){
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+  if (/KAKAOTALK/i.test(ua)) { location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(location.href.split("#")[0]); return; }
+  if (isIOS && !standalone) document.getElementById("a2hs").style.display = "block";
+})();
+</script>
 </body>
 </html>
