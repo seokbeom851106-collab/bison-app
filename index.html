@@ -26,7 +26,7 @@
   <div class="g-top"><img src="icon.png" alt=""><div><div class="g-t">앱 설치하기</div><div class="g-s">딱 3번만 누르면 돼요</div></div></div>
 
   <div class="g-step"><div class="g-n">1</div><div class="g-b">
-    <div id="g1-new">화면 <b>오른쪽 아래</b><br><span class="g-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="#1d4ed8" stroke-width="2"/><circle cx="7" cy="12" r="1.7" fill="#1d4ed8"/><circle cx="12" cy="12" r="1.7" fill="#1d4ed8"/><circle cx="17" cy="12" r="1.7" fill="#1d4ed8"/></svg></span> 누르고 → <span class="g-ic"><svg viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5" fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10H5.5v10.5h13V10H16" fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-linejoin="round"/></svg></span> <b>공유</b></div>
+    <div id="g1-new">아래 <b>주소창 왼쪽</b><br><span class="g-ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h11" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round"/></svg></span> 누르고 → <span class="g-ic"><svg viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5" fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10H5.5v10.5h13V10H16" fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-linejoin="round"/></svg></span> <b>공유</b></div>
     <div id="g1-old" style="display:none">화면 <b>아래 가운데</b><br><span class="g-ic"><svg viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5" fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10H5.5v10.5h13V10H16" fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-linejoin="round"/></svg></span> <b>공유 버튼</b> 누르기</div>
   </div></div>
 
@@ -56,8 +56,8 @@
  .g-foot{font-size:16px;color:#334155;text-align:center;margin:4px 0 8px;font-weight:600}
  .g-foot img{width:24px;height:24px;border-radius:6px;vertical-align:middle}
  .g-close{border:0;background:#e2e8f0;border-radius:12px;padding:12px;font-size:17px;font-weight:800;color:#334155}
- .g-arrow{position:absolute;bottom:18px;right:22px;font-size:64px;line-height:1;color:#facc15;text-shadow:0 2px 8px rgba(0,0,0,.5);animation:bob .9s infinite}
- .g-arrow.center{right:auto;left:50%;margin-left:-26px}
+ .g-arrow{position:absolute;bottom:14px;left:calc(28.5% - 26px);font-size:64px;line-height:1;color:#facc15;text-shadow:0 2px 8px rgba(0,0,0,.5);animation:bob .9s infinite}
+ .g-arrow.center{left:calc(50% - 26px)}
  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(12px)}}
 </style>
 <script>
@@ -74,7 +74,7 @@
   if (!isNew || isPad) {
     document.getElementById("g1-new").style.display = "none";
     document.getElementById("g1-old").style.display = "";
-    if (isPad) { document.getElementById("g1-old").innerHTML = document.getElementById("g1-old").innerHTML.replace("아래 가운데", "오른쪽 위"); var a = document.getElementById("g-arrow"); a.textContent = "⬆"; a.style.bottom = "auto"; a.style.top = "6px"; a.style.right = "60px"; }
+    if (isPad) { document.getElementById("g1-old").innerHTML = document.getElementById("g1-old").innerHTML.replace("아래 가운데", "오른쪽 위"); var a = document.getElementById("g-arrow"); a.textContent = "⬆"; a.style.bottom = "auto"; a.style.top = "6px"; a.style.left = "auto"; a.style.right = "60px"; }
     else document.getElementById("g-arrow").className = "g-arrow center";
   }
   document.getElementById("a2hs").style.display = "block";
