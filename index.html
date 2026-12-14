@@ -21,28 +21,63 @@
 <body>
 <iframe id="app" src="https://script.google.com/macros/s/AKfycbwck0xXQV1hZh6I45HfipL17x3z5mOYEwG_6h3lEqbULdmBhs8qmDBxTFnf90ZNxMt73Q/exec" allow="clipboard-read *; clipboard-write *; microphone *; camera *; autoplay *" title="비손실용음악학원"></iframe>
 
-<div id="a2hs" style="display:none;position:fixed;inset:0;z-index:10;background:rgba(15,23,42,.55);font-family:-apple-system,'Apple SD Gothic Neo',sans-serif">
-  <div style="position:absolute;left:12px;right:12px;bottom:92px;background:#fff;border-radius:20px;padding:20px 20px 16px;box-shadow:0 10px 30px rgba(0,0,0,.3);text-align:center">
-    <img src="icon.png" style="width:64px;height:64px;border-radius:15px" alt="">
-    <div style="font-size:19px;font-weight:800;margin:8px 0 12px;color:#0f172a">홈 화면에 앱 추가하기</div>
-    <div style="text-align:left;font-size:16px;line-height:1.9;color:#1e293b">
-      ① 화면 아래 <b id="a2hs-btn">공유 버튼 <span style="display:inline-block;border:2px solid #2563eb;border-radius:5px;padding:0 5px;color:#2563eb;font-weight:900">↑</span></b> 누르기<br>
-      ② <b>"홈 화면에 추가"</b> 누르기<br>
-      ③ 오른쪽 위 <b>"추가"</b> 누르면 끝!
-    </div>
-    <div style="font-size:13px;color:#64748b;margin-top:8px">공유 버튼이 안 보이면 오른쪽 아래 <b>⋯</b> 를 먼저 눌러요.</div>
-    <button onclick="document.getElementById('a2hs').style.display='none'" style="margin-top:12px;border:0;background:#e2e8f0;border-radius:10px;padding:10px 18px;font-size:15px;font-weight:700">그냥 사용하기</button>
-  </div>
-  <div style="position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:46px;color:#fff;animation:bob 1s infinite">⬇</div>
+<div id="a2hs" style="display:none">
+ <div class="g-card">
+  <div class="g-top"><img src="icon.png" alt=""><div><div class="g-t">앱 설치하기</div><div class="g-s">딱 3번만 누르면 돼요</div></div></div>
+
+  <div class="g-step"><div class="g-n">1</div><div class="g-b">
+    <div id="g1-new">화면 <b>오른쪽 아래</b><br><span class="g-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="#1d4ed8" stroke-width="2"/><circle cx="7" cy="12" r="1.7" fill="#1d4ed8"/><circle cx="12" cy="12" r="1.7" fill="#1d4ed8"/><circle cx="17" cy="12" r="1.7" fill="#1d4ed8"/></svg></span> 누르고 → <span class="g-ic"><svg viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5" fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10H5.5v10.5h13V10H16" fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-linejoin="round"/></svg></span> <b>공유</b></div>
+    <div id="g1-old" style="display:none">화면 <b>아래 가운데</b><br><span class="g-ic"><svg viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5" fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10H5.5v10.5h13V10H16" fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-linejoin="round"/></svg></span> <b>공유 버튼</b> 누르기</div>
+  </div></div>
+
+  <div class="g-step"><div class="g-n">2</div><div class="g-b">아래로 내려서<br><span class="g-ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="#1d4ed8" stroke-width="2.2"/><path d="M12 8v8M8 12h8" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/></svg></span> <b>홈 화면에 추가</b></div></div>
+
+  <div class="g-step"><div class="g-n">3</div><div class="g-b">오른쪽 위<br><span class="g-pill">추가</span> 누르면 끝!</div></div>
+
+  <div class="g-foot">홈 화면의 <img src="icon.png" alt=""> 아이콘으로 들어가서 로그인하세요</div>
+  <button class="g-close" onclick="document.getElementById('a2hs').style.display='none'">나중에 하기</button>
+ </div>
+ <div id="g-arrow" class="g-arrow">⬇</div>
 </div>
-<style>@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,10px)}}</style>
+<style>
+ #a2hs{position:fixed;inset:0;z-index:10;background:rgba(15,23,42,.72);font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;color:#0f172a}
+ .g-card{position:absolute;left:10px;right:10px;top:max(14px,env(safe-area-inset-top));bottom:96px;background:#fff;border-radius:26px;padding:20px 18px 14px;box-shadow:0 12px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:auto}
+ .g-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+ .g-top img{width:64px;height:64px;border-radius:15px}
+ .g-t{font-size:28px;font-weight:900;letter-spacing:-.5px}
+ .g-s{font-size:17px;color:#475569;font-weight:600;margin-top:2px}
+ .g-step{display:flex;gap:14px;align-items:center;background:#eff6ff;border:2px solid #bfdbfe;border-radius:18px;padding:14px;margin-bottom:12px;flex:1;min-height:86px}
+ .g-n{flex:0 0 44px;height:44px;border-radius:50%;background:#1d4ed8;color:#fff;font-size:26px;font-weight:900;display:flex;align-items:center;justify-content:center}
+ .g-b{font-size:22px;line-height:1.45;font-weight:600}
+ .g-b b{color:#1d4ed8;font-weight:900}
+ .g-ic{display:inline-flex;vertical-align:middle;width:38px;height:38px;background:#fff;border:2px solid #93c5fd;border-radius:10px;align-items:center;justify-content:center}
+ .g-ic svg{width:26px;height:26px}
+ .g-pill{display:inline-block;background:#1d4ed8;color:#fff;border-radius:999px;padding:2px 16px;font-weight:900}
+ .g-foot{font-size:16px;color:#334155;text-align:center;margin:4px 0 8px;font-weight:600}
+ .g-foot img{width:24px;height:24px;border-radius:6px;vertical-align:middle}
+ .g-close{border:0;background:#e2e8f0;border-radius:12px;padding:12px;font-size:17px;font-weight:800;color:#334155}
+ .g-arrow{position:absolute;bottom:18px;right:22px;font-size:64px;line-height:1;color:#facc15;text-shadow:0 2px 8px rgba(0,0,0,.5);animation:bob .9s infinite}
+ .g-arrow.center{right:auto;left:50%;margin-left:-26px}
+ @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(12px)}}
+</style>
 <script>
 (function(){
   var ua = navigator.userAgent || "";
   var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   var standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
   if (/KAKAOTALK/i.test(ua)) { location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(location.href.split("#")[0]); return; }
-  if (isIOS && !standalone) document.getElementById("a2hs").style.display = "block";
+  if (!(isIOS && !standalone)) return;
+  // 사파리 26 이상(⋯ 메뉴 안에 공유) / 그 이전(아래 가운데 공유 버튼)
+  var v = (ua.match(/Version\/(\d+)/) || [])[1];
+  var isNew = !v || parseInt(v, 10) >= 26;
+  var isPad = /iPad/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (!isNew || isPad) {
+    document.getElementById("g1-new").style.display = "none";
+    document.getElementById("g1-old").style.display = "";
+    if (isPad) { document.getElementById("g1-old").innerHTML = document.getElementById("g1-old").innerHTML.replace("아래 가운데", "오른쪽 위"); var a = document.getElementById("g-arrow"); a.textContent = "⬆"; a.style.bottom = "auto"; a.style.top = "6px"; a.style.right = "60px"; }
+    else document.getElementById("g-arrow").className = "g-arrow center";
+  }
+  document.getElementById("a2hs").style.display = "block";
 })();
 </script>
 </body>
